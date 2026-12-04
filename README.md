@@ -24,7 +24,7 @@ If the script runs normally, you should expect an output:
 Records matching ERROR: 2
 ```
 
-For detailed installation instructions, see the [installation guide](docs/INSTALL.md)
+For detailed installation instructions, see the [installation guide](docs/INSTALL.md).
 
 ## Using the program
 
@@ -44,7 +44,7 @@ Use this command to run the script
 
 ---
 
-Example of omitting the optional level
+Example of omitting the optional level:
 
 ```console
 $ python loglens.py --file data/sample_logs.csv
@@ -64,16 +64,18 @@ python loglens.py --help
 - The input should be a CSV file.
 - The file should contain column headers named exactly `timestamp`, `level`, and `message`.
 
-## Exception handling
+## Troubleshooting
 
-- `file not found`: the input file you specified does not exist.
-- `Cannot read file`: the script does not have permission to read the file
-- `CSV must contain...`: your log miss
+The script may output the following error messages. 
+
+- `file not found`: The input file you specified does not exist.
+- `Cannot read file`: The script does not have permission to read the file
+- `CSV must contain...`: Your log is missing some of these column names 
 
 ## **Security and privacy**
 
-The script does not upload any data to the cloud. Everything will be handled locally. 
+The script does not upload any data to the cloud. Everything is handled locally. 
 
-## Questions
+## Still have questions
 
-If you follow the steps but the script does not work, please create a public GitHub issue. Describe your issue (the current behaviour of the scripts), the expected behaviour, the steps to reproduce, and the runtime environment clearly. Attaching a sanitized, minimal example can help us investigate more efficiently. **Do not upload your original log file.**
+If you follow the steps but the script does not work, please create a public GitHub issue. Describe your issue (the current behaviour of the scripts), the expected behaviour, the steps to reproduce, and the runtime environment clearly in the issue. Attaching a sanitized, minimal example can help us investigate more efficiently. **Do not upload your original log file.**
