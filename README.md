@@ -1,27 +1,79 @@
 # LogLens - find all your log problems fast
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
-
-## Requirements and things
-
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+LogLens is a local, command-line Python script for counting records in a CSV log file. It can count records with a specific log level. It is useful for developers and IT staff to quickly check a log file.
 
 ## Get started
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+### Prerequisite
+
+- Python 3.10 or newer
+
+### Quick start
+
+Choose a directory on your computer to clone this project. Then execute the following commands to install and test the program.
+
+```bash
+git clone git@github.com:NoPowerBattery/cmpt-376-a3.git
+cd cmpt-376-a3
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+If the script runs normally, you should expect an output:
+
+```console
+Records matching ERROR: 2
+```
+
+For detailed installation instructions, see the [installation guide](docs/INSTALL.md)
 
 ## Using the program
 
-Run the following command after you have found the correct folder:
+Use this command to run the script
 
-`loglens --input mylog.csv --severity error`
+`python loglens.py --file <path> [--level (INFO | WARN | ERROR)]`
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+- You should change your working directory to the root of this project before using it.
+
+- On some computers (such as Linux), you may have to use `python3` or `py` instead of `python` to launch Python.
+
+- The script accepts two running options: `--file` and `--level`
+
+  - `--file <path>` **(required)** : Specify the log file you want the scrip to scan.
+
+  - `--level (INFO | WARN | ERROR)` (optional): Specify the log level of the records you want to count. You can only choose one of the three options each time. The log level argument must be in **uppercase**. If omitted, the script counts all the records in the file.
+
+---
+
+Example of omitting the optional level
+
+```console
+$ python loglens.py --file data/sample_logs.csv
+Records matching ALL: 6
+```
+
+---
+
+To see valid command-line options:
+
+```bash
+python loglens.py --help
+```
 
 ## Input format
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+- The input should be a CSV file.
+- The file should contain column headers named exactly `timestamp`, `level`, and `message`.
+
+## Exception handling
+
+- `file not found`: the input file you specified does not exist.
+- `Cannot read file`: the script does not have permission to read the file
+- `CSV must contain...`: your log miss
+
+## **Security and privacy**
+
+The script does not upload any data to the cloud. Everything will be handled locally. 
 
 ## Questions
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+If you follow the steps but the script does not work, please create a public GitHub issue. Describe your issue (the current behaviour of the scripts), the expected behaviour, the steps to reproduce, and the runtime environment clearly. Attaching a sanitized, minimal example can help us investigate more efficiently. **Do not upload your original log file.**
