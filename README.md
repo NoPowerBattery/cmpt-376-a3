@@ -32,15 +32,14 @@ Use this command to run the script
 
 `python loglens.py --file <path> [--level (INFO | WARN | ERROR)]`
 
-- You should change your working directory to the root of this project before using it.
-
-- On some computers (such as Linux), you may have to use `python3` or `py` instead of `python` to launch Python.
-
 - The script accepts two running options: `--file` and `--level`
-
   - `--file <path>` **(required)** : Specify the log file you want the scrip to scan.
-
   - `--level (INFO | WARN | ERROR)` (optional): Specify the log level of the records you want to count. You can only choose one of the three options each time. The log level argument must be in **uppercase**. If omitted, the script counts all the records in the file.
+
+---
+
+- You should change your working directory to the root of this project before using it.
+- On some computers (such as Linux), you may have to use `python3` or `py` instead of `python` to launch Python.
 
 ---
 
@@ -70,7 +69,7 @@ The script may output the following error messages.
 
 - `file not found`: The input file you specified does not exist.
 - `Cannot read file`: The script does not have permission to read the file
-- `CSV must contain...`: Your log is missing some of these column names 
+- `CSV must contain...`: Your log is missing some of these column names
 
 ## **Security and privacy**
 
