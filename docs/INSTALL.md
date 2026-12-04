@@ -1,31 +1,86 @@
-# How to install LogLens and use it
+# How to install LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+This file provides detailed guidance for installation. 
 
-## Things you need
+## Prerequisite
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+* Python 3.10 or newer
 
-## Getting the program
+## Installation
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+###  1. Download
 
-Run this command:
+Access the project's [homepage](https://github.com/NoPowerBattery/cmpt-376-a3),  then use either way to download this project to any directory you specify.
 
-pip install loglens
+#### 1.1 Clone this project
 
-Then move on to the next step.
+Use this command to clone:
 
-## Running a check
+```bash
+cd <your_dir>
+git clone git@github.com:NoPowerBattery/cmpt-376-a3.git
+```
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+#### 1.2 Download as ZIP file
 
-python loglens.py data/sample_logs.csv
+1. Look for the green button in the top-right corner. 
+2. Download this project as a ZIP file and extract it
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+## **Verify the installation**
 
-## Problems and fixes
+Run the following commands to verify your installation:
 
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+```bash
+cd cmpt-376-a3 # move to the root of the project
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+You should expect an output:
+
+```console
+Records matching ERROR: 2
+```
+
+---
+
+You can also try another command.
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Output:
+
+```console
+Records matching ALL: 6
+```
+
+## Troubleshooting
+
+- **Python command not found**
+
+  If the `python` command isn't found
+
+  1. Try `python3` or `py`, some computers use these two commands to launch python.
+
+  2. To check whether Python is installed, run this command:
+
+     ```bash
+     python --version
+     ```
+
+- **Unsupported Python version**
+
+  Ensure that you are using Python 3.10 or later.
+
+- **Script file not found**
+
+  Check whether loglens.py exists in the root directory. Then ensure you are running the command from the project root directory.
+
+  To check your current working directory, run:
+
+  ```
+  pwd # Bash, PowerShell
+  cd # CMD
+  ```
+
+If you encounter other issues, refer to the [Troubleshooting](../README.md#Troubleshooting) in the README.
