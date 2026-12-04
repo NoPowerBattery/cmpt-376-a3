@@ -8,11 +8,9 @@ This file provides detailed guidance for installation.
 
 ## Installation
 
-### 1. Download
-
 Access the project's [homepage](https://github.com/NoPowerBattery/cmpt-376-a3),  then use either way to download this project to any directory you specify.
 
-#### 1.1 Clone this project
+### 1.1 Clone this project
 
 Use this command to clone:
 
@@ -21,7 +19,7 @@ cd <your_dir>
 git clone git@github.com:NoPowerBattery/cmpt-376-a3.git
 ```
 
-#### 1.2 Download as ZIP file
+### 1.2 Download as ZIP file
 
 1. Look for the green button in the top-right corner.
 2. Download this project as a ZIP file and extract it
@@ -63,7 +61,7 @@ Records matching ALL: 6
   1. Try `python3` or `py`, some computers use these two commands to launch python.
   2. To check whether Python is installed, run this command:
      ```bash
-        python --version
+         python --version
      ```
 - **Unsupported Python version**
 
