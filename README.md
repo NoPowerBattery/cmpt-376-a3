@@ -4,7 +4,7 @@ LogLens is a local, command-line Python script for counting records in a CSV log
 
 ## Get started
 
-### Prerequisite
+### Prerequisites
 
 - Python 3.10 or newer
 
